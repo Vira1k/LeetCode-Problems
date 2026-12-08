@@ -1,15 +1,12 @@
 class Solution(object):
     def isPalindrome(self, x):
-        num=x
-        result =0
-        while num>0:
-            ld= num%10
-            result= result*10 +ld
-            num= num//10
-        if result==x:
-            return True
-        else:
+        if x < 0 or (x % 10 == 0 and x != 0):
             return False
 
-       
-        
+        reverse = 0
+
+        while x > reverse:
+            reverse = reverse * 10 + x % 10
+            x //= 10
+
+        return x == reverse or x == reverse // 10
